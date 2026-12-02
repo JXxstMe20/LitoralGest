@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador | LitoralGest</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+  <button id="theme-toggle" class="theme-btn" aria-label="Cambiar modo de color">
+    🌙 Modo Oscuro
+  </button>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">Litoral<span>Gest</span></a>
+    <div class="nav-actions">
+      <a href="perfil.html" class="btn btn-secondary">Mi perfil</a>
+      <a href="reservas.html" class="btn btn-secondary">Ver reservas</a>
+      <button type="button" id="btn-logout-admin" class="btn btn-outline">Salir</button>
+    </div>
+  </nav>
+
+  <main class="reservas-main">
+    <div style="margin-bottom: 22px;">
+      <h1>Solicitudes de Operadores / Arrendadores</h1>
+      <p style="color: var(--text-muted);">
+        Aprueba o rechaza las cuentas de operadores para habilitarles la publicación de servicios en el Litoral Central.
+      </p>
+    </div>
+
+    <div id="admin-mensaje" class="login-mensaje"></div>
+
+    <div style="overflow-x: auto; background: var(--bg-card); border: 1px solid var(--card-border); border-radius: 12px;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--card-border);">
+            <th style="padding: 14px 16px;">ID</th>
+            <th style="padding: 14px 16px;">Nombre</th>
+            <th style="padding: 14px 16px;">Correo</th>
+            <th style="padding: 14px 16px;">Estado</th>
+            <th style="padding: 14px 16px;">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-operadores">
+          <tr>
+            <td colspan="5" style="padding: 20px; text-align: center; color: var(--text-muted);">
+              Cargando solicitudes...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="JS/tema.js"></script>
+  <script src="JS/admin.js"></script>
+</body>
+</html>

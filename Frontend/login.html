@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar sesión | LitoralGest</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body class="login-page">
+  <!-- Botón de cambio de tema en la esquina -->
+  <button id="theme-toggle" class="theme-btn" aria-label="Cambiar modo de color">
+    🌙 Modo Oscuro
+  </button>
+
+  <div class="login-backdrop">
+    <nav class="navbar">
+      <a href="index.html" class="logo">Litoral<span>Gest</span></a>
+      <div class="nav-actions">
+        <a href="reservas.html" class="btn btn-outline">Explorar Servicios</a>
+        <a href="index.html" class="btn btn-secondary">Inicio</a>
+      </div>
+    </nav>
+
+    <main class="login-container">
+      <div class="login-box">
+        <h1 id="login-titulo">Inicia sesión</h1>
+        <p id="login-subtitulo" class="login-subtitle">
+          Ingresa con tu cuenta para continuar en LitoralGest.
+        </p>
+
+        <form id="login-form" class="login-form" novalidate>
+          <!-- Campo de nombre: solo visible al crear cuenta -->
+          <div id="grupo-nombre" class="input-group hidden">
+            <label for="login-nombre" class="sr-only">Nombre completo</label>
+            <input
+              type="text"
+              id="login-nombre"
+              name="nombre"
+              placeholder="Nombre completo"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="login-email" class="sr-only">Correo electrónico o usuario</label>
+            <input
+              type="text"
+              id="login-email"
+              name="email"
+              placeholder="Correo electrónico o usuario"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="login-password" class="sr-only">Contraseña</label>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              placeholder="Contraseña"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <!-- Selector de rol: solo visible al crear cuenta -->
+          <div id="grupo-rol" class="input-group hidden">
+            <label for="login-rol" class="sr-only">Tipo de cuenta</label>
+            <select id="login-rol" name="rol">
+              <option value="TURISTA">Quiero reservar (Usuario / Turista)</option>
+              <option value="OPERADOR">Soy arrendador o pyme turística (Operador)</option>
+            </select>
+          </div>
+
+          <div id="login-mensaje" class="login-mensaje" role="alert" aria-live="polite"></div>
+
+          <button type="submit" id="btn-submit-login" class="btn btn-primary btn-block btn-lg">
+            Iniciar sesión
+          </button>
+        </form>
+
+        <!-- Cambio entre Iniciar sesión y Crear cuenta -->
+        <div class="login-switch">
+          <p id="texto-cambio-modo">
+            ¿No tienes una cuenta?
+            <button type="button" id="btn-cambiar-modo" class="link-btn">
+              Crea una
+            </button>
+          </p>
+        </div>
+
+        <div class="login-help">
+          <button type="button" id="btn-ayuda-login" class="help-toggle" aria-expanded="false">
+            <span>¿Necesitas ayuda?</span>
+            <span class="help-chevron">&#9662;</span>
+          </button>
+          <div id="help-panel" class="help-panel">
+            <p>
+              <strong>Usuarios / Turistas:</strong> Al registrarte o iniciar sesión, ingresas directo a <strong>reservas.html</strong>.<br />
+              <strong>Operadores / Arrendadores:</strong> Si creas cuenta como operador para publicar cabañas o servicios, un <strong>Administrador</strong> debe aprobar tu solicitud antes de ingresar.
+            </p>
+          </div>
+        </div>
+
+        <p class="login-footer-note">
+          Plataforma de gestión de reservas y control de capacidad — Algarrobo, El Quisco, Cartagena y San Antonio.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="JS/tema.js"></script>
+  <script src="JS/login.js"></script>
+</body>
+</html>

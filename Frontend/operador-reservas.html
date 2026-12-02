@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis Reservas | Panel Operador LitoralGest</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+  <button id="theme-toggle" class="theme-btn" aria-label="Cambiar modo de color">
+    🌙 Modo Oscuro
+  </button>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">Litoral<span>Gest</span></a>
+    <div class="nav-actions">
+      <a href="operador.html" class="btn btn-secondary">← Publicar servicio</a>
+      <a href="perfil.html" class="btn btn-secondary">Mi perfil</a>
+      <a href="reservas.html" class="btn btn-secondary">Ver catálogo</a>
+      <button type="button" id="btn-logout-operador" class="btn btn-outline">Salir</button>
+    </div>
+  </nav>
+
+  <main class="reservas-main">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 22px;">
+      <div>
+        <h1>Reservas de mis servicios</h1>
+        <p id="operador-reservas-subtitulo" style="color: var(--text-muted);">
+          Revisa tus reservas activas, márcalas como completadas o elimínalas si ya finalizaron o se cancelaron.
+        </p>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <select id="filtro-estado-reserva" class="operador-select">
+          <option value="">Todos los estados</option>
+          <option value="CONFIRMADA">Confirmadas</option>
+          <option value="COMPLETADA">Completadas</option>
+          <option value="CANCELADA">Canceladas</option>
+        </select>
+        <button type="button" id="btn-refrescar-reservas" class="btn btn-secondary">Actualizar</button>
+      </div>
+    </div>
+
+    <div id="operador-reservas-mensaje" class="login-mensaje"></div>
+
+    <section style="background: var(--bg-card); border: 1px solid var(--card-border); border-radius: 12px; padding: 24px;">
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--card-border);">
+              <th style="padding: 12px;">Cliente</th>
+              <th style="padding: 12px;">Servicio</th>
+              <th style="padding: 12px;">Fecha</th>
+              <th style="padding: 12px;">Horario / Bloque</th>
+              <th style="padding: 12px;">Estado</th>
+              <th style="padding: 12px; text-align: right;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-reservas-operador">
+            <tr>
+              <td colspan="6" style="padding: 18px; text-align: center; color: var(--text-muted);">
+                Cargando reservas...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="JS/tema.js"></script>
+  <script src="JS/operador-reservas.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Perfil | LitoralGest</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+  <button id="theme-toggle" class="theme-btn" aria-label="Cambiar modo de color">
+    🌙 Modo Oscuro
+  </button>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">Litoral<span>Gest</span></a>
+    <div class="nav-actions">
+      <a href="reservas.html" class="btn btn-secondary">Explorar</a>
+      <button type="button" id="btn-logout-perfil" class="btn btn-outline">Salir</button>
+    </div>
+  </nav>
+
+  <main class="reservas-main" style="max-width: 680px;">
+    <div style="margin-bottom: 20px;">
+      <h1>Mi Perfil</h1>
+      <p id="perfil-subtitulo" style="color: var(--text-muted);"></p>
+    </div>
+
+    <div id="perfil-mensaje" class="login-mensaje"></div>
+
+    <section class="perfil-card">
+      <div class="perfil-header">
+        <div id="perfil-avatar-circulo" class="perfil-avatar-circulo">
+          <span id="perfil-inicial">U</span>
+          <img id="perfil-avatar-img" alt="Foto de perfil" style="display: none;" />
+        </div>
+
+        <div>
+          <h2 id="perfil-nombre-cabecera" style="margin: 0;">Usuario</h2>
+          <p id="perfil-correo-cabecera" style="color: var(--text-muted); font-size: 0.92rem; margin: 4px 0 0;"></p>
+          <span id="perfil-badge-rol" class="perfil-badge">ROL</span>
+        </div>
+      </div>
+
+      <form id="form-editar-perfil" class="perfil-form">
+        <div class="perfil-campo">
+          <label for="perfil-nombre">Nombre</label>
+          <input type="text" id="perfil-nombre" class="perfil-input" required />
+        </div>
+
+        <div class="perfil-campo">
+          <label>Foto de perfil</label>
+          <div class="perfil-archivo-fila">
+            <label for="perfil-foto-archivo" class="btn btn-secondary" style="cursor: pointer; margin: 0;">
+              Subir imagen
+            </label>
+            <span id="perfil-nombre-archivo" style="color: var(--text-muted); font-size: 0.88rem;">
+              Sin imagen seleccionada
+            </span>
+          </div>
+          <input type="file" id="perfil-foto-archivo" accept="image/*" style="display: none;" />
+        </div>
+
+        <div class="perfil-campo">
+          <label for="perfil-descripcion">Descripción</label>
+          <textarea
+            id="perfil-descripcion"
+            class="perfil-textarea"
+            rows="3"
+            placeholder="Escribe una breve descripción..."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar cambios del perfil</button>
+      </form>
+    </section>
+
+    <section id="seccion-solicitar-arriendo" class="perfil-card perfil-arriendo">
+      <div style="flex: 1; min-width: 220px;">
+        <h3 style="margin: 0 0 6px;">¿Quieres publicar cabañas, lanchas o servicios?</h3>
+        <p id="texto-solicitar-arriendo" style="color: var(--text-muted); margin: 0; font-size: 0.92rem;">
+          Envía una solicitud para convertirte en arrendatario/operador. Un administrador revisará tu cuenta.
+        </p>
+      </div>
+      <button type="button" id="btn-solicitar-arriendo" class="btn btn-secondary">
+        Solicitar arriendo
+      </button>
+    </section>
+  </main>
+
+  <script src="JS/tema.js"></script>
+  <script src="JS/perfil.js"></script>
+</body>
+</html>

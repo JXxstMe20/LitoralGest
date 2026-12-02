@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Operador | LitoralGest</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+  <button id="theme-toggle" class="theme-btn" aria-label="Cambiar modo de color">
+    🌙 Modo Oscuro
+  </button>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">Litoral<span>Gest</span></a>
+    <div class="nav-actions">
+      <a href="operador-reservas.html" class="btn btn-primary">Mis reservas</a>
+      <a href="perfil.html" class="btn btn-secondary">Mi perfil</a>
+      <a href="reservas.html" class="btn btn-secondary">Ver catálogo</a>
+      <button type="button" id="btn-logout-operador" class="btn btn-outline">Salir</button>
+    </div>
+  </nav>
+
+  <main class="reservas-main">
+    <div style="margin-bottom: 22px;">
+      <h1>Panel de Operador / Arrendador</h1>
+      <p id="operador-subtitulo" style="color: var(--text-muted);">
+        Publica tus cabañas, lanchas o servicios y define tus días y horarios de atención.
+      </p>
+    </div>
+
+    <div id="operador-mensaje" class="login-mensaje"></div>
+
+    <section id="bloque-estado-operador" class="hidden" style="background: var(--bg-card); border: 1px solid var(--card-border); border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+      <h2 id="titulo-estado-operador">Estado de tu cuenta</h2>
+      <p id="texto-estado-operador" style="color: var(--text-muted); margin-top: 6px;"></p>
+    </section>
+
+    <div id="contenido-operador-aprobado" style="display: grid; gap: 28px;">
+      <section class="operador-card">
+        <h2 style="margin-bottom: 16px;">Publicar nuevo servicio</h2>
+        <form id="form-crear-servicio" class="operador-form">
+          <div class="operador-campo">
+            <label for="servicio-titulo">Título (cabaña, lancha, experiencia, etc.)</label>
+            <input type="text" id="servicio-titulo" class="operador-input" placeholder="Ej: Lancha Paseo Bahía Algarrobo" required />
+          </div>
+
+          <div class="operador-campo">
+            <label for="servicio-descripcion">Descripción</label>
+            <textarea
+              id="servicio-descripcion"
+              class="operador-input"
+              rows="3"
+              style="min-height: 82px; resize: vertical;"
+              placeholder="Ej: Hotel frente al mar, habitaciones con vista, desayuno incluido..."
+            ></textarea>
+          </div>
+
+          <div class="operador-grid-3">
+            <div class="operador-campo">
+              <label for="servicio-categoria">Categoría</label>
+              <select id="servicio-categoria" class="operador-select" required>
+                <option value="">Selecciona categoría</option>
+                <option value="Cabaña">Cabaña</option>
+                <option value="Lancha">Lancha</option>
+                <option value="Hotel">Hotel</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+
+            <div class="operador-campo">
+              <label for="servicio-comuna">Comuna</label>
+              <select id="servicio-comuna" class="operador-select" required>
+                <option value="">Selecciona comuna</option>
+                <option value="Algarrobo">Algarrobo</option>
+                <option value="El Quisco">El Quisco</option>
+                <option value="El Tabo">El Tabo</option>
+                <option value="Cartagena">Cartagena</option>
+                <option value="San Antonio">San Antonio</option>
+                <option value="Santo Domingo">Santo Domingo</option>
+              </select>
+            </div>
+
+            <div class="operador-campo">
+              <label for="servicio-precio">Precio (CLP)</label>
+              <input type="number" id="servicio-precio" class="operador-input" min="1000" step="100" placeholder="Ej: 55000" required />
+            </div>
+          </div>
+
+          <div id="bloque-modalidad-alojamiento" class="operador-campo hidden">
+            <div style="background: rgba(2, 132, 199, 0.09); border: 1px solid rgba(2, 132, 199, 0.28); border-radius: 10px; padding: 12px 14px; font-size: 0.92rem;">
+              <strong>Modalidad de arriendo:</strong> Disponible por <strong>día / semana</strong> (el cliente elegirá su estadía desde - hasta al reservar).
+            </div>
+          </div>
+
+          <div class="operador-campo">
+            <label>Días de trabajo</label>
+            <div id="dias-trabajo-grupo" class="dias-trabajo-grupo">
+              <label><input type="checkbox" value="Lun" checked /> Lun</label>
+              <label><input type="checkbox" value="Mar" checked /> Mar</label>
+              <label><input type="checkbox" value="Mie" checked /> Mié</label>
+              <label><input type="checkbox" value="Jue" checked /> Jue</label>
+              <label><input type="checkbox" value="Vie" checked /> Vie</label>
+              <label><input type="checkbox" value="Sab" checked /> Sáb</label>
+              <label><input type="checkbox" value="Dom" checked /> Dom</label>
+            </div>
+          </div>
+
+          <div class="operador-grid-2">
+            <div class="operador-campo">
+              <label for="servicio-fecha-inicio">Disponible desde</label>
+              <input type="date" id="servicio-fecha-inicio" class="operador-input" />
+            </div>
+            <div class="operador-campo">
+              <label for="servicio-fecha-fin">Disponible hasta</label>
+              <input type="date" id="servicio-fecha-fin" class="operador-input" />
+            </div>
+          </div>
+
+          <div id="bloque-horarios-servicio" class="operador-grid-2">
+            <div class="operador-campo">
+              <label for="servicio-hora-apertura">Hora apertura</label>
+              <input type="time" id="servicio-hora-apertura" class="operador-input" value="09:00" />
+            </div>
+            <div class="operador-campo">
+              <label for="servicio-hora-cierre">Hora cierre</label>
+              <input type="time" id="servicio-hora-cierre" class="operador-input" value="19:00" />
+            </div>
+          </div>
+
+          <div class="operador-campo">
+            <label>Imágenes del servicio (máximo 10)</label>
+            <div class="galeria-upload-fila">
+              <label for="servicio-imagenes" class="btn btn-secondary" style="cursor: pointer; margin: 0;">
+                Subir fotos
+              </label>
+              <span id="servicio-contador-fotos" style="color: var(--text-muted); font-size: 0.88rem;">
+                0 / 10 imágenes seleccionadas
+              </span>
+            </div>
+            <input type="file" id="servicio-imagenes" accept="image/*" multiple style="display: none;" />
+            <div id="servicio-preview-imagenes" class="galeria-preview-grid"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Publicar servicio</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="JS/tema.js"></script>
+  <script src="JS/operador.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explorar y Reservar | LitoralGest</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body class="reservas-page">
+  <button id="theme-toggle" class="theme-btn" aria-label="Cambiar modo de color">
+    🌙 Modo Oscuro
+  </button>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">Litoral<span>Gest</span></a>
+    <div class="nav-actions" id="nav-usuario-acciones">
+      <a href="index.html" class="btn btn-secondary">Inicio</a>
+      <a href="login.html" id="btn-nav-login" class="btn btn-primary">Iniciar sesión</a>
+    </div>
+  </nav>
+
+  <header class="reservas-header">
+    <div class="reservas-header-inner">
+      <h1>Explora el Litoral Central</h1>
+      <p>Encuentra cabañas, hoteles, paseos en lancha y experiencias locales con disponibilidad real.</p>
+
+      <!-- Barra de búsqueda por nombre + filtro separado por comuna -->
+      <form id="form-filtros" class="filtros-bar">
+        <div class="filtro-campo filtro-busqueda">
+          <label for="input-buscar-nombre" class="sr-only">Buscar por nombre o servicio</label>
+          <input
+            type="text"
+            id="input-buscar-nombre"
+            placeholder="Buscar cabañas, hoteles, lanchas por nombre..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="filtro-campo filtro-comuna">
+          <label for="select-comuna" class="sr-only">Filtrar por comuna</label>
+          <select id="select-comuna">
+            <option value="">Todas las comunas</option>
+            <option value="Algarrobo">Algarrobo</option>
+            <option value="El Quisco">El Quisco</option>
+            <option value="El Tabo">El Tabo</option>
+            <option value="Cartagena">Cartagena</option>
+            <option value="San Antonio">San Antonio</option>
+            <option value="Santo Domingo">Santo Domingo</option>
+          </select>
+        </div>
+
+        <div class="filtro-campo filtro-categoria">
+          <label for="select-categoria" class="sr-only">Categoría</label>
+          <select id="select-categoria">
+            <option value="">Todas las categorías</option>
+            <option value="Cabaña">Cabañas</option>
+            <option value="Hotel">Hoteles</option>
+            <option value="Lancha">Lanchas / Náutica</option>
+            <option value="Otro">Tours y Experiencias</option>
+          </select>
+        </div>
+
+        <div class="filtros-acciones">
+          <button type="submit" id="btn-buscar-filtros" class="btn btn-primary">
+            Buscar
+          </button>
+          <button type="button" id="btn-limpiar-filtros" class="btn btn-outline">
+            Limpiar
+          </button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main class="reservas-main">
+    <div class="resultados-meta">
+      <span id="contador-resultados">Cargando publicaciones...</span>
+    </div>
+
+    <!-- Grilla dinámica de 4 columnas -->
+    <section id="grid-publicaciones" class="grid-4-columnas" aria-live="polite"></section>
+
+    <!-- Estado vacío cuando aún no hay publicaciones -->
+    <div id="estado-vacio" class="estado-vacio hidden">
+      <div class="estado-vacio-icono">🌊</div>
+      <h2 id="estado-vacio-titulo">Aún no hay publicaciones disponibles</h2>
+      <p id="estado-vacio-texto">
+        Cuando los arrendadores y operadores publiquen sus cabañas, hoteles o paseos en lancha, aparecerán ordenados aquí automáticamente.
+      </p>
+      <a href="login.html" class="btn btn-primary">¿Eres operador? Publica tu servicio</a>
+    </div>
+  </main>
+
+  <!-- Modal rápido de reserva con calendario y disponibilidad por bloque horario -->
+  <div id="modal-reserva" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-card">
+      <button type="button" id="btn-cerrar-modal" class="modal-close" aria-label="Cerrar">&times;</button>
+      <span id="modal-comuna-badge" class="badge-comuna">Comuna</span>
+      <h2 id="modal-titulo">Reservar servicio</h2>
+      <p id="modal-descripcion" class="modal-desc"></p>
+
+      <div id="modal-info-horarios" style="font-size: 0.9rem; margin-bottom: 16px; padding: 10px 12px; border-radius: 8px; background: rgba(14, 165, 233, 0.08); border: 1px solid var(--card-border);"></div>
+
+      <form id="form-confirmar-reserva" class="login-form">
+        <input type="hidden" id="reserva-servicio-id" />
+
+        <div class="input-group">
+          <label for="reserva-fecha" class="input-label">1. Fecha de reserva</label>
+          <input type="date" id="reserva-fecha" required />
+          <small id="ayuda-fecha-disponible" style="display: block; margin-top: 4px; color: var(--text-muted);"></small>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">2. Elige un bloque horario disponible</label>
+          <input type="hidden" id="reserva-bloque-horario" required />
+          <div id="grid-bloques-horarios" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 8px;">
+            <span style="color: var(--text-muted); font-size: 0.9rem;">Selecciona primero una fecha.</span>
+          </div>
+        </div>
+
+        <div id="modal-mensaje" class="login-mensaje"></div>
+
+        <button type="submit" id="btn-submit-reserva" class="btn btn-primary btn-block" disabled>
+          Confirmar reserva
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="JS/tema.js"></script>
+  <script src="JS/reservas.js"></script>
+</body>
+</html>
