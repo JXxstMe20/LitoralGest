@@ -755,10 +755,20 @@ body.dark-mode {
   position: relative;
   width: 100%;
   max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
   background-color: var(--bg-card);
   border: 1px solid var(--card-border);
   border-radius: 14px;
   padding: 28px 24px;
+}
+
+.modal-card img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
 }
 
 .modal-card .badge-comuna {
