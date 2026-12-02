@@ -35,7 +35,6 @@ document.addEventListener("DOMContentLoaded", () => {
     : null;
   const bloquePasoHorario = gridBloques ? gridBloques.closest("div") : null;
 
-  // Contenedor de galería dentro del modal
   let galeriaModalWrap = null;
   let galeriaImgPrincipal = null;
   let galeriaContadorEl = null;
@@ -87,7 +86,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Controles dinámicos para alojamiento (por días o por semana, desde - hasta)
   let alojContenedor = null;
   let selectTipoEstadia = null;
   let inputFechaHasta = null;
@@ -390,7 +388,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function cargarPublicaciones() {
     try {
-      const resp = await fetch("http://localhost:8080/api/servicios");
+      const resp = await fetch("https://litoralgest.onrender.com/api/servicios");
       if (!resp.ok) throw new Error("No se pudieron cargar los servicios");
       const data = await resp.json();
       todasLasPublicaciones = Array.isArray(data) ? data : [];
@@ -563,7 +561,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let ocupados = [];
     try {
       const resp = await fetch(
-        `http://localhost:8080/api/reservas/ocupadas?servicioId=${servicioActivoModal.id}&fecha=${fechaVal}`
+        `https://litoralgest.onrender.com/api/reservas/ocupadas?servicioId=${servicioActivoModal.id}&fecha=${fechaVal}`
       );
       if (resp.ok) {
         ocupados = await resp.json();
@@ -739,7 +737,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const resp = await fetch("http://localhost:8080/api/reservas", {
+        const resp = await fetch("https://litoralgest.onrender.com/api/reservas", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

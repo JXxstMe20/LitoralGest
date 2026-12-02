@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   try {
-    const resp = await fetch(`http://localhost:8080/api/perfil?usuarioId=${usuario.id}`);
+    const resp = await fetch(`https://litoralgest.onrender.com/api/perfil?usuarioId=${usuario.id}`);
     if (resp.ok) {
       const fresco = await resp.json();
       pintarUsuario(fresco);
@@ -131,7 +131,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     formPerfil.addEventListener("submit", async (e) => {
       e.preventDefault();
       try {
-        const resp = await fetch("http://localhost:8080/api/perfil", {
+        const resp = await fetch("https://litoralgest.onrender.com/api/perfil", {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -164,7 +164,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       try {
-        const resp = await fetch("http://localhost:8080/api/perfil/solicitar-arriendo", {
+        const resp = await fetch("https://litoralgest.onrender.com/api/perfil/solicitar-arriendo", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ usuarioId: Number(usuario.id) })
@@ -179,7 +179,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (data.usuario) pintarUsuario(data.usuario);
         mostrarMensaje(data.mensaje || "¡Solicitud de arriendo enviada!", "info");
       } catch (err) {
-        mostrarMensaje("Error al conectar con el servidor en http://localhost:8080.", "error");
+        mostrarMensaje("Error al conectar con el servidor en https://litoralgest.onrender.com.", "error");
       }
     });
   }

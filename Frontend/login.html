@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="CSS/style.css" />
 </head>
 <body class="login-page">
-  <!-- Botón de cambio de tema en la esquina -->
   <button id="theme-toggle" class="theme-btn" aria-label="Cambiar modo de color">
     🌙 Modo Oscuro
   </button>
@@ -29,7 +28,6 @@
         </p>
 
         <form id="login-form" class="login-form" novalidate>
-          <!-- Campo de nombre: solo visible al crear cuenta -->
           <div id="grupo-nombre" class="input-group hidden">
             <label for="login-nombre" class="sr-only">Nombre completo</label>
             <input
@@ -65,7 +63,6 @@
             />
           </div>
 
-          <!-- Selector de rol: solo visible al crear cuenta -->
           <div id="grupo-rol" class="input-group hidden">
             <label for="login-rol" class="sr-only">Tipo de cuenta</label>
             <select id="login-rol" name="rol">
@@ -81,7 +78,6 @@
           </button>
         </form>
 
-        <!-- Cambio entre Iniciar sesión y Crear cuenta -->
         <div class="login-switch">
           <p id="texto-cambio-modo">
             ¿No tienes una cuenta?

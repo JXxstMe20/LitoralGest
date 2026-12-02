@@ -66,7 +66,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Enlace inicial de "¿No tienes una cuenta? Crea una"
   const btnInicial = document.getElementById("btn-cambiar-modo");
   if (btnInicial) {
     btnInicial.addEventListener("click", () => {
@@ -103,8 +102,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const endpoint = esRegistro
-        ? "http://localhost:8080/api/registro"
-        : "http://localhost:8080/api/login";
+        ? "https://litoralgest.onrender.com/api/registro"
+        : "https://litoralgest.onrender.com/api/login";
 
       const payload = esRegistro
         ? { nombre, email, password, rol }
@@ -143,7 +142,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         redirigirPorRol(data.rol);
       } catch (err) {
-        // Respaldo visual mientras el servidor Java aún no está encendido
         if (esRegistro && rol === "OPERADOR") {
           mostrarMensaje(
             `Solicitud registrada para "${nombre}". Un Administrador debe aprobar tu cuenta antes de ingresar.`,

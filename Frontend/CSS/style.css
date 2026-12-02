@@ -26,7 +26,6 @@
 }
 
 body.dark-mode {
-  /* Tu paleta oscura + efecto difuminado suave */
   --bg-main: #0b111a;
   --bg-card: #16202e;
   --bg-card-hover: #1f2d40;
@@ -36,7 +35,6 @@ body.dark-mode {
   --accent-hover: #0284c7;
   --border-color: rgba(255, 255, 255, 0.12);
 
-  /* Degradado difuminado hacia los bordes */
   --hero-fallback: radial-gradient(
       circle at 50% 25%,
       #16202e 0%,
@@ -83,7 +81,6 @@ body {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
 }
 
-/* Hero con fondo de playa */
 .hero {
   position: relative;
   min-height: 88vh;
@@ -177,7 +174,6 @@ body {
   font-size: 1.05rem;
 }
 
-/* Contenido central Hero */
 .hero-content {
   position: relative;
   z-index: 2;
@@ -293,7 +289,6 @@ body {
   font-size: 1.02rem;
 }
 
-/* Footer */
 .footer {
   text-align: center;
   padding: 28px 16px;
@@ -302,9 +297,6 @@ body {
   font-size: 0.9rem;
 }
 
-/* =========================================
-   PÁGINA DE LOGIN ESTILO DEGRADADO DIFUMINADO
-   ========================================= */
 :root {
   --login-bg: radial-gradient(
       circle at 50% 15%,
@@ -558,7 +550,6 @@ body.dark-mode {
   color: var(--accent);
 }
 
-/* === PÁGINA DE RESERVAS === */
 .reservas-header {
   padding: 36px 5% 24px;
   border-bottom: 1px solid var(--card-border);
@@ -580,7 +571,6 @@ body.dark-mode {
   margin-bottom: 20px;
 }
 
-/* Barra de filtros: buscador por nombre + selector de comuna */
 .filtros-bar {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr auto;
@@ -844,7 +834,7 @@ body.dark-mode {
   padding: 12px 18px;
   border-radius: 8px;
 }
-/* ===== Perfil de usuario ===== */
+
 .perfil-card {
   background: var(--bg-card);
   border: 1px solid var(--card-border);
@@ -947,7 +937,6 @@ body.dark-mode {
   flex-wrap: wrap;
 }
 
-/* ===== Panel Operador: formulario y galería ===== */
 .operador-card {
   background: var(--bg-card);
   border: 1px solid var(--card-border);

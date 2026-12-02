@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
 
     try {
-      const resp = await fetch(`http://localhost:8080/api/reservas/operador?operadorId=${usuario.id}`);
+      const resp = await fetch(`https://litoralgest.onrender.com/api/reservas/operador?operadorId=${usuario.id}`);
       if (!resp.ok) throw new Error("Error al cargar reservas");
       const data = await resp.json();
       reservasCargadas = Array.isArray(data) ? data : [];
@@ -140,7 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function cambiarEstadoReserva(reservaId, nuevoEstado) {
     try {
-      const resp = await fetch(`http://localhost:8080/api/reservas/${reservaId}/estado`, {
+      const resp = await fetch(`https://litoralgest.onrender.com/api/reservas/${reservaId}/estado`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ estado: nuevoEstado, operadorId: usuario.id })
@@ -167,7 +167,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       const resp = await fetch(
-        `http://localhost:8080/api/reservas/${reserva.id}?operadorId=${usuario.id}`,
+        `https://litoralgest.onrender.com/api/reservas/${reserva.id}?operadorId=${usuario.id}`,
         { method: "DELETE" }
       );
 

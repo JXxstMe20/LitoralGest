@@ -196,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function cargarReservasOperador() {
     if (!tbodyReservas) return;
     try {
-      const resp = await fetch(`http://localhost:8080/api/reservas/operador?operadorId=${usuario.id}`);
+      const resp = await fetch(`https://litoralgest.onrender.com/api/reservas/operador?operadorId=${usuario.id}`);
       if (!resp.ok) throw new Error("Error al cargar reservas");
       const reservas = await resp.json();
 
@@ -265,7 +265,7 @@ document.addEventListener("DOMContentLoaded", () => {
         : (inputHoraCierre?.value || "19:00");
 
       try {
-        const resp = await fetch("http://localhost:8080/api/servicios", {
+        const resp = await fetch("https://litoralgest.onrender.com/api/servicios", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

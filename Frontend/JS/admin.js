@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function cambiarEstado(id, nuevoEstado) {
     try {
-      const resp = await fetch("http://localhost:8080/api/admin/operadores/estado", {
+      const resp = await fetch("https://litoralgest.onrender.com/api/admin/operadores/estado", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, estado: nuevoEstado })
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function cargarOperadores() {
     try {
-      const resp = await fetch("http://localhost:8080/api/admin/operadores");
+      const resp = await fetch("https://litoralgest.onrender.com/api/admin/operadores");
       if (!resp.ok) throw new Error("Error al obtener operadores");
       const operadores = await resp.json();
 
@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tbody.innerHTML = `
         <tr>
           <td colspan="5" style="padding: 20px; text-align: center; color: #ef4444;">
-            No se pudo conectar con http://localhost:8080/api/admin/operadores
+            No se pudo conectar con https://litoralgest.onrender.com/api/admin/operadores
           </td>
         </tr>
       `;
